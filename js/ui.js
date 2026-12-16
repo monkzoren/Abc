@@ -125,7 +125,7 @@ export function celebrate(mascot, el) {
  */
 export function gameBar(title) {
   const el = html(`<header class="game-bar">
-    <a class="round-btn" href="#/" aria-label="${t('back')}">${icon('home')}</a>
+    <a class="round-btn" href="#home" aria-label="${t('back')}">${icon('home')}</a>
     <h1>${title}</h1>
     <div class="dots" aria-hidden="true"></div>
     <button class="round-btn listen" aria-label="${t('listen')}">${icon('speaker')}</button>
@@ -179,7 +179,7 @@ export function roundEnd(container, mascot, starsWon) {
     <div class="big-stars">${'<span>★</span>'.repeat(Math.max(1, starsWon))}</div>
     <div class="round-end-buttons">
       <button class="big-btn again" aria-label="${t('play')}">${icon('replay')}</button>
-      <a class="big-btn home" href="#/" aria-label="${t('back')}">${icon('home')}</a>
+      <a class="big-btn home" href="#home" aria-label="${t('back')}">${icon('home')}</a>
     </div>
   </div>`);
   container.appendChild(el);

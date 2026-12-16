@@ -6,6 +6,7 @@ import { sfx } from '../audio.js';
 import { starsFor } from '../progress.js';
 import { artSvg } from '../art.js';
 import { strokesFor } from '../letters/strokes.js';
+import { go } from '../nav.js';
 import { html, makeMascot, gameBar, letterSvg, colorFor, icon, bounce } from './shared.js';
 
 export default function start(root) {
@@ -40,13 +41,15 @@ export default function start(root) {
         ${w ? `<div class="detail-word">${artSvg(w.art, 'art')}<span>${upper(w.word)}</span></div>` : ''}
         <div class="detail-buttons">
           <button class="round-btn big say" aria-label="${t('listen')}">${icon('speaker')}</button>
-          ${canDraw ? `<a class="pill" href="#/play/trace?letter=${encodeURIComponent(letter)}">✏️ ${t('games.trace')}</a>
-          <a class="pill" href="#/play/draw?letter=${encodeURIComponent(letter)}">🖍️ ${t('games.draw')}</a>` : ''}
+          ${canDraw ? `<button class="pill go-trace">✏️ ${t('games.trace')}</button>
+          <button class="pill go-draw">🖍️ ${t('games.draw')}</button>` : ''}
         </div>
       </div></div>`);
     const shown = w ? L.say.letterAsIn(letter, upper(w.word)) : letter;
     const sayIt = () => mascot.say(shown, w ? `as:${letter}:${w.word}` : `letter:${letter}`, text);
     detail.querySelector('.say').addEventListener('click', (e) => { e.stopPropagation(); sayIt(); });
+    detail.querySelector('.go-trace')?.addEventListener('click', () => go('trace', { letter }));
+    detail.querySelector('.go-draw')?.addEventListener('click', () => go('draw', { letter }));
     detail.addEventListener('click', (e) => { if (e.target === detail) detail.remove(); });
     screen.appendChild(detail);
     sayIt();

@@ -20,7 +20,7 @@ function gate(root, onPass) {
   const a = 6 + Math.floor(Math.random() * 7);
   const b = 7 + Math.floor(Math.random() * 6);
   const el = html(`<div class="screen parents-gate">
-    <a class="round-btn" href="#/" aria-label="${t('back')}">${icon('home')}</a>
+    <a class="round-btn" href="#home" aria-label="${t('back')}">${icon('home')}</a>
     <form class="gate-card">
       <div class="gate-icon">${icon('lock')}</div>
       <h1>${t('gate.title')}</h1>
@@ -50,7 +50,7 @@ function statsPage(root) {
   const dayName = (d) => d.toLocaleDateString(L.code === 'no' ? 'nb' : L.code, { weekday: 'short' });
   const el = html(`<div class="screen parents">
     <header class="game-bar">
-      <a class="round-btn" href="#/" aria-label="${t('back')}">${icon('home')}</a>
+      <a class="round-btn" href="#home" aria-label="${t('back')}">${icon('home')}</a>
       <h1>${t('stats.title')} · ${L.name}</h1><span></span>
     </header>
     <main class="stats">
@@ -112,20 +112,29 @@ function statsPage(root) {
       </section>
     </main></div>`);
 
-  el.querySelector('.export').addEventListener('click', () => {
-    const blob = new Blob([exportData()], { type: 'application/json' });
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = `bokstavlek-${new Date().toISOString().slice(0, 10)}.json`;
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-  });
-  el.querySelector('.reset').addEventListener('click', () => {
-    if (confirm(t('stats.resetConfirm'))) {
-      resetProgress(L.code);
-      el.remove();
-      statsPage(root);
+  // Copy the data to the clipboard. Some hosts block file downloads, but copy works on all hosts.
+  const exportBtn = el.querySelector('.export');
+  exportBtn.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(exportData());
+      exportBtn.textContent = t('stats.copied');
+    } catch {
+      exportBtn.textContent = t('stats.copyFailed');
     }
+  });
+  // Ask again on the button itself (the first tap), because some hosts block confirm().
+  const resetBtn = el.querySelector('.reset');
+  let armed = false;
+  resetBtn.addEventListener('click', () => {
+    if (!armed) {
+      armed = true;
+      resetBtn.textContent = t('stats.resetConfirm');
+      setTimeout(() => { armed = false; resetBtn.textContent = t('stats.reset'); }, 5000);
+      return;
+    }
+    resetProgress(L.code);
+    el.remove();
+    statsPage(root);
   });
   root.appendChild(el);
 }
