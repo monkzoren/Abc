@@ -1,0 +1,10 @@
+{
+  "name": "Bokstavlek",
+  "short_name": "Bokstavlek",
+  "start_url": "./",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#fff6e5",
+  "theme_color": "#7c5cff",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

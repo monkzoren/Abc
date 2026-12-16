@@ -1,0 +1,122 @@
+// Norwegian (bokmål) language pack.
+// See docs/adding-a-language.md for the fields.
+
+export default {
+  code: 'no',
+  name: 'Norsk',
+  // The speech voices to try, in this sequence.
+  speechLangs: ['nb-NO', 'no-NO', 'nn-NO', 'nb', 'no', 'nn'],
+
+  alphabet: [...'ABCDEFGHIJKLMNOPQRSTUVWXYZÆØÅ'],
+
+  // How to say the name of each letter. The speech voice reads this text.
+  letterNames: {
+    A: 'a', B: 'be', C: 'se', D: 'de', E: 'e', F: 'eff', G: 'ge', H: 'hå', I: 'i',
+    J: 'je', K: 'kå', L: 'ell', M: 'emm', N: 'enn', O: 'o', P: 'pe', Q: 'ku',
+    R: 'ærr', S: 'ess', T: 'te', U: 'u', V: 've', W: 'dobbel-ve', X: 'eks',
+    Y: 'y', Z: 'sett', Æ: 'æ', Ø: 'ø', Å: 'å',
+  },
+
+  // The words. "art" is a picture id in js/art.js.
+  // The first word for a letter is the example word for that letter.
+  words: [
+    { word: 'ape', art: 'monkey' },
+    { word: 'bil', art: 'car' },
+    { word: 'ball', art: 'ball' },
+    { word: 'cello', art: 'cello' },
+    { word: 'drage', art: 'kite' },
+    { word: 'egg', art: 'egg' },
+    { word: 'eple', art: 'apple' },
+    { word: 'fisk', art: 'fish' },
+    { word: 'gris', art: 'pig' },
+    { word: 'hus', art: 'house' },
+    { word: 'is', art: 'icecream' },
+    { word: 'jordbær', art: 'strawberry' },
+    { word: 'katt', art: 'cat' },
+    { word: 'løve', art: 'lion' },
+    { word: 'mus', art: 'mouse' },
+    { word: 'nøkkel', art: 'key' },
+    { word: 'ost', art: 'cheese' },
+    { word: 'pære', art: 'pear' },
+    { word: 'regnbue', art: 'rainbow' },
+    { word: 'sol', art: 'sun' },
+    { word: 'tog', art: 'train' },
+    { word: 'ugle', art: 'owl' },
+    { word: 'vaffel', art: 'waffle' },
+    { word: 'wok', art: 'wok' },
+    { word: 'xylofon', art: 'xylophone' },
+    { word: 'yoghurt', art: 'yogurt' },
+    { word: 'zebra', art: 'zebra' },
+    { word: 'ærfugl', art: 'duck' },
+    { word: 'øye', art: 'eye' },
+    { word: 'ål', art: 'eel' },
+  ],
+
+  // Short texts that the game says or shows.
+  say: {
+    letterAsIn: (name, word) => `${name}, som i ${word}`,
+    findLetter: (name) => `Finn ${name}!`,
+    traceLetter: (name) => `Følg streken og skriv ${name}`,
+    drawLetter: (name) => `Kan du tegne ${name}?`,
+    firstLetter: (word) => `Hvilken bokstav begynner ${word} med?`,
+    spellWord: (word) => `Bygg ordet ${word}`,
+    looksLike: (name) => `Det ligner på ${name}. Prøv en gang til!`,
+    praise: ['Bra!', 'Supert!', 'Kjempebra!', 'Du er flink!', 'Hurra!', 'Wow!'],
+    tryAgain: ['Prøv igjen!', 'Nesten!', 'En gang til!'],
+    welcome: 'Hei! Skal vi leke med bokstaver?',
+  },
+
+  // Text on the screen.
+  ui: {
+    title: 'Bokstavlek',
+    play: 'Lek',
+    games: {
+      alphabet: 'Bokstavene',
+      balloons: 'Ballongjakt',
+      trace: 'Spor bokstaven',
+      draw: 'Tegn selv',
+      first: 'Første bokstav',
+      spell: 'Bygg ordet',
+    },
+    parents: 'For voksne',
+    back: 'Tilbake',
+    clear: 'Visk ut',
+    hint: 'Hjelp',
+    listen: 'Hør',
+    next: 'Neste',
+    stars: 'Stjerner',
+    language: 'Språk',
+    sound: 'Lyd',
+    noVoice: 'Fant ingen norsk stemme på denne enheten. Spillet viser teksten i stedet.',
+    gate: {
+      title: 'Bare for voksne',
+      question: (a, b) => `Hva er ${a} + ${b}?`,
+      ok: 'OK',
+      wrong: 'Feil svar. Prøv igjen.',
+    },
+    stats: {
+      title: 'Fremgang',
+      playTime: 'Spilletid',
+      sessions: 'Økter',
+      daysActive: 'Dager med lek',
+      accuracy: 'Riktige svar',
+      mastered: 'Bokstaver mestret',
+      lettersHeading: 'Bokstaver',
+      lettersHelp: 'Én stjerne: kjenner igjen bokstaven. To: har sporet den. Tre: har tegnet den selv.',
+      gamesHeading: 'Spill',
+      last7: 'Siste 7 dager (minutter)',
+      trouble: 'Øv mer på',
+      confusions: 'Blander ofte',
+      noData: 'Ingen data ennå. Lek litt først!',
+      attempts: 'forsøk',
+      correct: 'riktig',
+      minutes: 'min',
+      reset: 'Slett all fremgang',
+      resetConfirm: 'Vil du slette all fremgang for dette språket?',
+      export: 'Last ned data (JSON)',
+      settings: 'Innstillinger',
+      caseLabel: 'Bokstaver',
+      upper: 'Store',
+    },
+  },
+};
