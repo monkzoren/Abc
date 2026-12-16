@@ -53,7 +53,7 @@ The page shows:
 - the stars and the accuracy for each letter
 - letters to practise more, and letters that the child often mixes up
 - the results for each game
-- buttons to download the data (JSON) and to delete the progress
+- buttons to copy the data (JSON) and to delete the progress
 
 All data stays on the device (`localStorage`). The game sends no data to a server.
 
